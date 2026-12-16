@@ -1,0 +1,7 @@
+use crate::*;
+#[path = "a029_l06_source.rs"]
+mod source;
+pub fn run() {
+    let input = std::ffi::CString::new(source::select()).unwrap();
+    assert_eq!(unsafe { bridge_kem(input.as_ptr()) }, 1);
+}
